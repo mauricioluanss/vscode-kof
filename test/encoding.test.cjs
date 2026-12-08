@@ -1,14 +1,14 @@
-﻿const assert = require('node:assert/strict');
+const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {TextDecoder} = require('node:util');
 const root = path.join(__dirname, '..');
 const decoder = new TextDecoder('utf-8', {fatal: true});
 const read = name => decoder.decode(fs.readFileSync(path.join(root, name)));
-// These prose assets contain no intentional question marks. Regexes and Kof's
+// Ignore URL query delimiters when checking prose. Regexes and Kof's
 // nullable marker are checked separately, without banning valid syntax.
 for (const file of ['README.md', 'CHANGELOG.md', 'NOTICE']) {
-  const text = read(file);
+  const text = read(file).replace(/https?:\/\/[^\s)]+/g, '');
   assert(!/[?\uFFFD]/.test(text), `Corrupted prose in ${file}`);
 }
 const manifest = JSON.parse(read('package.json'));

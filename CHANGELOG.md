@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Instruções de instalação pelo Marketplace.
+- Remoção dos avisos provisórios de pré-publicação.
+
 ## 0.1.0
 
 - Identificação de Kof e KofScript (`.kf`, `.kof`, `.ks`).

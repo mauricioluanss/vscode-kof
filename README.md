@@ -14,13 +14,17 @@ Esta versão fornece suporte lexical de edição. Diagnósticos do compilador, n
 
 ## Instalar
 
-No VS Code, abra **Extensions: Install from VSIX...** pela paleta de comandos e selecione `dist/kof-language-0.1.0.vsix`. Abra um arquivo Kof e confira **Kof** no seletor de linguagem da barra inferior. Se já houver uma associação manual diferente para a extensão do arquivo, altere-a para Kof.
+Instale pelo [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=kof-community.kof-language) ou pesquise **Kof Community** na aba de extensões do VS Code.
 
 Também é possível instalar pelo terminal:
 
 ```powershell
-code --install-extension .\dist\kof-language-0.1.0.vsix
+code --install-extension kof-community.kof-language
 ```
+
+Abra um arquivo `.kf`, `.kof` ou `.ks` e confira **Kof** no seletor de linguagem da barra inferior.
+
+Para testar um pacote local, use **Extensions: Install from VSIX...** e selecione o `.vsix` gerado em `dist/`.
 
 ## Desenvolver e testar
 
@@ -50,9 +54,7 @@ Os testes usam `vscode-textmate` e `vscode-oniguruma`, verificam os tokens da gr
 
 Esta extensão é um projeto comunitário. Sugestões, correções e pull requests são bem-vindos. Veja [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e executar os testes.
 
-## Publicação e licença
-
-`kof-community` é o identificador de publisher pretendido. A extensão não foi publicada; o cadastro e a disponibilidade desse identificador no Marketplace ainda precisam ser confirmados.
+## Licença
 
 GPL-3.0-only. A origem da gramática está registrada em `NOTICE` e a licença completa está em `LICENSE`.
 
