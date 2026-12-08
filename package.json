@@ -1,0 +1,85 @@
+{
+  "name": "kof-language",
+  "displayName": "Kof Language",
+  "description": "Suporte ? linguagem Kof: sintaxe, identifica??o de arquivos, edi??o e snippets.",
+  "version": "0.1.0",
+  "publisher": "luan-local",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "kof",
+    "kofscript",
+    "syntax",
+    "language"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "files": [
+    "syntaxes/**",
+    "snippets/**",
+    "language-configuration.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kof",
+        "aliases": [
+          "Kof",
+          "kof",
+          "KofScript"
+        ],
+        "extensions": [
+          ".kf",
+          ".kof",
+          ".ks"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kof",
+        "scopeName": "source.kof",
+        "path": "./syntaxes/kof.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kof",
+        "path": "./snippets/kof.code-snippets"
+      }
+    ],
+    "configurationDefaults": {
+      "[kof]": {
+        "editor.insertSpaces": true,
+        "editor.tabSize": 4,
+        "editor.autoIndent": "advanced"
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/grammar.test.cjs && node test/config.test.cjs",
+    "package": "npm test && vsce package --allow-missing-repository --out dist/kof-language-0.1.0.vsix",
+    "package:list": "vsce ls"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "vscode-textmate": "9.3.2",
+    "vscode-oniguruma": "2.0.1"
+  },
+  "private": true
+}

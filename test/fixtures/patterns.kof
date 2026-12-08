@@ -1,0 +1,15 @@
+/* Patterns: context-bound vocabulary and nested blocks. */
+expr identifier {
+    start
+    letter
+    zero_or_more { either { letter or digit } }
+    end
+}
+
+main() {
+    var value = 0xFFL
+    var text = "quote: \"; unicode: \u0041"
+    var character = '\n'
+    println(identifier.matches("Kof42"))
+    value >>>= 1
+}

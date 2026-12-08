@@ -1,0 +1,4 @@
+* text=auto
+*.json text eol=lf
+*.cjs text eol=lf
+*.kf text eol=lf

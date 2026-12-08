@@ -1,0 +1,91 @@
+{
+  "Entry point": {
+    "prefix": "main",
+    "body": [
+      "main() {",
+      "    $0",
+      "}"
+    ],
+    "description": "Ponto de entrada Kof"
+  },
+  "Function (return before name)": {
+    "prefix": "function",
+    "body": [
+      "${1:String} ${2:name}(${3:String value}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Fun??o com tipo antes do nome"
+  },
+  "Function (return after parameters)": {
+    "prefix": "function-after",
+    "body": [
+      "${1:name}(${2:value: String}): ${3:String} {",
+      "    $0",
+      "}"
+    ],
+    "description": "Fun??o com tipo ap?s os par?metros"
+  },
+  "Record": {
+    "prefix": "record",
+    "body": [
+      "record ${1:Point}(${2:Int x, Int y})$0"
+    ],
+    "description": "Record Kof"
+  },
+  "For each": {
+    "prefix": "foreach",
+    "body": [
+      "for (var ${1:item} in ${2:items}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Itera??o sobre cole??o"
+  },
+  "Conditional": {
+    "prefix": "if",
+    "body": [
+      "if (${1:condition}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Bloco condicional"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while (${1:condition}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "La?o while"
+  },
+  "Exception handling": {
+    "prefix": "try",
+    "body": [
+      "try {",
+      "    ${1}",
+      "} catch (String ${2:error}) {",
+      "    $0",
+      "}"
+    ],
+    "description": "Exce??o String de Kof"
+  },
+  "Test": {
+    "prefix": "test",
+    "body": [
+      "test \"${1:description}\" {",
+      "    assert ${2:true}",
+      "    $0",
+      "}"
+    ],
+    "description": "Teste Kof com assert"
+  },
+  "Print line": {
+    "prefix": "println",
+    "body": [
+      "println(${1:\"hello\"})$0"
+    ],
+    "description": "Imprime uma linha"
+  }
+}
