@@ -1,22 +1,22 @@
 # Kof Language para VS Code
 
-Suporte de edi??o para Kof e KofScript, independente do reposit?rio do compilador.
+Suporte de edição para Kof e KofScript, independente do repositório do compilador.
 
 ## Recursos
 
 - Reconhecimento de arquivos `.kf`, `.kof` e `.ks` com o modo **Kof**.
-- Destaque TextMate para declara??es, fun??es, tipos, coment?rios, strings, n?meros, operadores, anota??es e blocos `expr`.
-- Coment?rios de linha/bloco, pares de delimitadores, aspas e indenta??o de blocos.
+- Destaque TextMate para declarações, funções, tipos, comentários, strings, números, operadores, anotações e blocos `expr`.
+- Comentários de linha/bloco, pares de delimitadores, aspas e indentação de blocos.
 - Snippets: `main`, `function`, `function-after`, `record`, `foreach`, `if`, `while`, `try`, `test`, `println`.
-- Funciona em workspaces virtuais e sem confian?a; n?o executa c?digo Kof.
+- Funciona em workspaces virtuais e sem confiança; não executa código Kof.
 
-Esta vers?o fornece suporte lexical de edi??o. Diagn?sticos do compilador, navega??o sem?ntica, formata??o, execu??o e depura??o de programas Kof exigem uma integra??o futura. Arquivos `.ptkf` n?o s?o associados: PortuKof possui um vocabul?rio pr?prio.
+Esta versão fornece suporte lexical de edição. Diagnósticos do compilador, navegação semântica, formatação, execução e depuração de programas Kof exigem uma integração futura. Arquivos `.ptkf` não são associados: PortuKof possui um vocabulário próprio.
 
 ## Instalar
 
-No VS Code, abra **Extensions: Install from VSIX...** pela paleta de comandos e selecione `dist/kof-language-0.1.0.vsix`. Abra um arquivo Kof e confira **Kof** no seletor de linguagem da barra inferior. Se j? houver uma associa??o manual diferente para a extens?o do arquivo, altere-a para Kof.
+No VS Code, abra **Extensions: Install from VSIX...** pela paleta de comandos e selecione `dist/kof-language-0.1.0.vsix`. Abra um arquivo Kof e confira **Kof** no seletor de linguagem da barra inferior. Se já houver uma associação manual diferente para a extensão do arquivo, altere-a para Kof.
 
-Tamb?m ? poss?vel instalar pelo terminal:
+Também é possível instalar pelo terminal:
 
 ```powershell
 code --install-extension .\dist\kof-language-0.1.0.vsix
@@ -24,7 +24,7 @@ code --install-extension .\dist\kof-language-0.1.0.vsix
 
 ## Desenvolver e testar
 
-Requer Node.js 22 ou superior e npm. O editor n?o precisa de Node instalado para usar a extens?o.
+Requer Node.js 22 ou superior e npm. O editor não precisa de Node instalado para usar a extensão.
 
 ```powershell
 npm.cmd ci
@@ -32,24 +32,24 @@ npm.cmd test
 npm.cmd run package
 ```
 
-Abra esta pasta no VS Code e pressione **F5** para abrir um Extension Development Host com o arquivo de demonstra??o. A configura??o est? em `.vscode/launch.json`.
+Abra esta pasta no VS Code e pressione **F5** para abrir um Extension Development Host com o arquivo de demonstração. A configuração está em `.vscode/launch.json`.
 
-No macOS/Linux, use `npm` no lugar de `npm.cmd`. No Windows, `npm.cmd` tamb?m funciona quando o PowerShell bloqueia scripts `.ps1`.
+No macOS/Linux, use `npm` no lugar de `npm.cmd`. No Windows, `npm.cmd` também funciona quando o PowerShell bloqueia scripts `.ps1`.
 
-Os testes usam `vscode-textmate` e `vscode-oniguruma`, verificam os tokens da gram?tica, os arquivos de exemplo e as contribui??es/configura??es da extens?o. N?o precisam de uma c?pia de Kof4j.
+Os testes usam `vscode-textmate` e `vscode-oniguruma`, verificam os tokens da gramática, os arquivos de exemplo e as contribuições/configurações da extensão. Não precisam de uma cópia de Kof4j.
 
 ## Estrutura
 
-- `syntaxes/kof.tmLanguage.json`: gram?tica.
-- `language-configuration.json`: comportamento de edi??o.
+- `syntaxes/kof.tmLanguage.json`: gramática.
+- `language-configuration.json`: comportamento de edição.
 - `snippets/kof.code-snippets`: snippets.
-- `test/`: regress?es e exemplos.
+- `test/`: regressões e exemplos.
 - `dist/`: pacote VSIX gerado.
 
-## Publica??o e licen?a
+## Publicação e licença
 
-`luan-local` ? o publisher local utilizado no VSIX. A extens?o n?o foi publicada. Para publicar, configure um publisher pr?prio no manifesto e os metadados do reposit?rio.
+`luan-local` é o publisher local utilizado no VSIX. A extensão não foi publicada. Para publicar, configure um publisher próprio no manifesto e os metadados do repositório.
 
-GPL-3.0-only. A origem da gram?tica est? registrada em `NOTICE` e a licen?a completa est? em `LICENSE`.
+GPL-3.0-only. A origem da gramática está registrada em `NOTICE` e a licença completa está em `LICENSE`.
 
-Documenta??o de refer?ncia: [gram?ticas TextMate no VS Code](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) e [empacotamento VSIX](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+Documentação de referência: [gramáticas TextMate no VS Code](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) e [empacotamento VSIX](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).

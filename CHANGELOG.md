@@ -2,7 +2,7 @@
 
 ## 0.1.0
 
-- Identifica??o de Kof e KofScript (`.kf`, `.kof`, `.ks`).
-- Gram?tica TextMate baseada no lexer/parser Kof.
-- Configura??o de coment?rios, delimitadores, aspas e indenta??o.
+- Identificação de Kof e KofScript (`.kf`, `.kof`, `.ks`).
+- Gramática TextMate baseada no lexer/parser Kof.
+- Configuração de comentários, delimitadores, aspas e indentação.
 - Snippets, exemplos e testes com o motor TextMate/Oniguruma.

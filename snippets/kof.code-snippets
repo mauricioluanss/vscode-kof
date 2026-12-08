@@ -15,7 +15,7 @@
       "    $0",
       "}"
     ],
-    "description": "Fun??o com tipo antes do nome"
+    "description": "Função com tipo antes do nome"
   },
   "Function (return after parameters)": {
     "prefix": "function-after",
@@ -24,7 +24,7 @@
       "    $0",
       "}"
     ],
-    "description": "Fun??o com tipo ap?s os par?metros"
+    "description": "Função com tipo após os parâmetros"
   },
   "Record": {
     "prefix": "record",
@@ -40,7 +40,7 @@
       "    $0",
       "}"
     ],
-    "description": "Itera??o sobre cole??o"
+    "description": "Iteração sobre coleção"
   },
   "Conditional": {
     "prefix": "if",
@@ -58,7 +58,7 @@
       "    $0",
       "}"
     ],
-    "description": "La?o while"
+    "description": "Laço while"
   },
   "Exception handling": {
     "prefix": "try",
@@ -69,7 +69,7 @@
       "    $0",
       "}"
     ],
-    "description": "Exce??o String de Kof"
+    "description": "Exceção String de Kof"
   },
   "Test": {
     "prefix": "test",

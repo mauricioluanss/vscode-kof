@@ -1,8 +1,8 @@
-// Kof: fun??es, records, cole??es e concorr?ncia.
+// Kof: funções, records, coleções e concorrência.
 record Point(Int x, Int y)
 
 String greet(String name) {
-    return "Ol?, " + name
+    return "Olá, " + name
 }
 
 scale(value: Int): Int = value * 2

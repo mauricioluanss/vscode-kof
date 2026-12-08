@@ -1,8 +1,8 @@
 Kof Language for Visual Studio Code
 
-A gram?tica TextMate e os testes iniciais derivam do projeto Kof4j:
+A gramática TextMate e os testes iniciais derivam do projeto Kof4j:
 https://github.com/KofLang/Kof4j
-Base local da gram?tica: commit 8488cf7d0.
-Distribu?do sob GPL-3.0-only; consulte LICENSE.
+Base local da gramática: commit 8488cf7d0.
+Distribuído sob GPL-3.0-only; consulte LICENSE.
 
-luan-local ? um identificador local de empacotamento, sem registro ou publica??o no Marketplace.
+luan-local é um identificador local de empacotamento, sem registro ou publicação no Marketplace.
