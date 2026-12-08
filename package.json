@@ -31,7 +31,8 @@
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
-    "NOTICE"
+    "NOTICE",
+    "CONTRIBUTING.md"
   ],
   "contributes": {
     "languages": [
@@ -84,6 +85,14 @@
   "private": true,
   "author": {
     "name": "Mauricio Luan",
-    "url": "https://github.com/mauricioluans"
-  }
+    "url": "https://github.com/mauricioluanss"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mauricioluanss/vscode-kof.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mauricioluanss/vscode-kof/issues"
+  },
+  "homepage": "https://github.com/mauricioluanss/vscode-kof#readme"
 }

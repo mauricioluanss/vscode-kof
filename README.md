@@ -46,12 +46,16 @@ Os testes usam `vscode-textmate` e `vscode-oniguruma`, verificam os tokens da gr
 - `test/`: regressões e exemplos.
 - `dist/`: pacote VSIX gerado.
 
+## Contribuir
+
+Esta extensão é um projeto comunitário. Sugestões, correções e pull requests são bem-vindos. Veja [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente e executar os testes.
+
 ## Publicação e licença
 
-`kof-community` é o identificador de publisher pretendido. A extensão não foi publicada; o cadastro e a disponibilidade desse identificador no Marketplace ainda precisam ser confirmados. Antes de publicar, configure também os metadados do repositório.
+`kof-community` é o identificador de publisher pretendido. A extensão não foi publicada; o cadastro e a disponibilidade desse identificador no Marketplace ainda precisam ser confirmados.
 
 GPL-3.0-only. A origem da gramática está registrada em `NOTICE` e a licença completa está em `LICENSE`.
 
 Documentação de referência: [gramáticas TextMate no VS Code](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) e [empacotamento VSIX](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
 
-Desenvolvido por [Mauricio Luan](https://github.com/mauricioluans) para a comunidade Kof.
+Desenvolvido por [Mauricio Luan](https://github.com/mauricioluanss) para a comunidade Kof.
