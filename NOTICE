@@ -1,8 +1,8 @@
-Kof Language for Visual Studio Code
+Kof - Community Language Support for Visual Studio Code
 
 A gramática TextMate e os testes iniciais derivam do projeto Kof4j:
 https://github.com/KofLang/Kof4j
 Base local da gramática: commit 8488cf7d0.
 Distribuído sob GPL-3.0-only; consulte LICENSE.
 
-luan-local é um identificador local de empacotamento, sem registro ou publicação no Marketplace.
+kof-community é o identificador de publisher pretendido; cadastro e disponibilidade no Marketplace ainda não confirmados. Nenhuma publicação foi realizada.

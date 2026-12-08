@@ -1,9 +1,9 @@
 {
   "name": "kof-language",
-  "displayName": "Kof Language",
+  "displayName": "Kof — Community Language Support",
   "description": "Suporte à linguagem Kof: sintaxe, identificação de arquivos, edição e snippets.",
   "version": "0.1.0",
-  "publisher": "luan-local",
+  "publisher": "kof-community",
   "license": "GPL-3.0-only",
   "engines": {
     "vscode": "^1.85.0"
@@ -81,5 +81,9 @@
     "vscode-textmate": "9.3.2",
     "vscode-oniguruma": "2.0.1"
   },
-  "private": true
+  "private": true,
+  "author": {
+    "name": "Mauricio Luan",
+    "url": "https://github.com/mauricioluans"
+  }
 }

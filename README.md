@@ -1,4 +1,4 @@
-# Kof Language para VS Code
+# Kof — Community Language Support
 
 Suporte de edição para Kof e KofScript, independente do repositório do compilador.
 
@@ -48,8 +48,10 @@ Os testes usam `vscode-textmate` e `vscode-oniguruma`, verificam os tokens da gr
 
 ## Publicação e licença
 
-`luan-local` é o publisher local utilizado no VSIX. A extensão não foi publicada. Para publicar, configure um publisher próprio no manifesto e os metadados do repositório.
+`kof-community` é o identificador de publisher pretendido. A extensão não foi publicada; o cadastro e a disponibilidade desse identificador no Marketplace ainda precisam ser confirmados. Antes de publicar, configure também os metadados do repositório.
 
 GPL-3.0-only. A origem da gramática está registrada em `NOTICE` e a licença completa está em `LICENSE`.
 
 Documentação de referência: [gramáticas TextMate no VS Code](https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide) e [empacotamento VSIX](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+
+Desenvolvido por [Mauricio Luan](https://github.com/mauricioluans) para a comunidade Kof.
