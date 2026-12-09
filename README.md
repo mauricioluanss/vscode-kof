@@ -1,4 +1,4 @@
-# Kof — Community Language Support
+# Kof - Community Language Support
 
 Suporte comunitário a Kof e KofScript no Visual Studio Code.
 

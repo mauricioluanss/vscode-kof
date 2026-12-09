@@ -1,6 +1,6 @@
 {
   "name": "kof-language",
-  "displayName": "Kof — Community Language Support",
+  "displayName": "Kof - Community Language Support",
   "description": "Suporte à linguagem Kof: sintaxe, identificação de arquivos, edição e snippets.",
   "version": "0.1.2",
   "publisher": "kof-community",
