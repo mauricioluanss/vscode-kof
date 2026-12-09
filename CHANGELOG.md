@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.5
+
+- Ícone da extensão configurado e incluído no pacote VSIX.
+
 ## 0.1.4
 
 - Nome atualizado para Kof Syntax, com apresentação independente.
