@@ -32,7 +32,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "NOTICE",
-    "CONTRIBUTING.md"
+    "CONTRIBUTING.md",
+    "AGENTS.md"
   ],
   "contributes": {
     "languages": [

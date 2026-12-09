@@ -23,6 +23,8 @@ code --install-extension kof-community.kof-language
 
 Sugestões, correções e pull requests são bem-vindos. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente, testar e gerar o pacote.
 
+Contribuições com agentes de IA devem seguir [AGENTS.md](AGENTS.md).
+
 ## Licença
 
 [GPL-3.0-only](LICENSE). A gramática deriva do [Kof4j](https://github.com/KofLang/Kof4j); os créditos estão em [NOTICE](NOTICE).
