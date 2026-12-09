@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4
+
+- Nome atualizado para Kof Syntax, com apresentação independente.
+- Publisher alterado para `mauricioluanss`; identidade da extensão: `mauricioluanss.kof-language`.
+- O pacote usa uma nova identidade e não atualiza automaticamente as instalações da identidade anterior.
+
 ## 0.1.3
 
 - Nome da extensão com hífen: Kof - Community Language Support.

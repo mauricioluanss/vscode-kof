@@ -4,7 +4,7 @@ Estas orientações valem para este repositório. Leia também README.md e CONTR
 
 ## Escopo
 
-Esta é uma extensão comunitária e declarativa para Kof e KofScript. O VS Code consome a gramática TextMate, a configuração de edição e os snippets. JavaScript e dependências npm são usados para testes e empacotamento.
+Esta é uma extensão independente e declarativa para Kof e KofScript. O VS Code consome a gramática TextMate, a configuração de edição e os snippets. JavaScript e dependências npm são usados para testes e empacotamento.
 
 - `syntaxes/kof.tmLanguage.json`: destaque de sintaxe.
 - `language-configuration.json`: comentários, delimitadores e indentação.
@@ -36,7 +36,7 @@ Os testes devem funcionar sem uma cópia de Kof4j instalada. Ao copiar exemplos 
 
 - Grave arquivos em UTF-8. Confira acentos nos arquivos e no pacote; passar texto por um terminal pode corrompê-lo antes da gravação.
 - Mantenha o README curto e voltado a quem instala a extensão. Instruções de contribuição ficam em CONTRIBUTING.md; orientações para agentes ficam aqui.
-- Preserve GPL-3.0-only, a origem da gramática e o crédito de autoria. O projeto aceita contribuições da comunidade.
+- Preserve GPL-3.0-only, a origem da gramática e o crédito de autoria. O projeto aceita contribuições e não representa oficialmente o Kof.
 - Não troque identificadores, publisher ou versão sem relação com a tarefa. Ao preparar uma nova versão, mantenha manifesto, lockfile, changelog e nome do pacote coerentes.
 - Não declare suporte, testes aprovados ou publicação sem evidência. Gerar um VSIX não significa publicá-lo no Marketplace.
 - Não publique no Marketplace nem altere as extensões instaladas do usuário sem um pedido que autorize essa ação. Nunca grave credenciais no repositório.

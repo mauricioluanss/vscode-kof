@@ -1,6 +1,6 @@
-# Kof - Community Language Support
+# Kof Syntax
 
-Suporte comunitário a Kof e KofScript no Visual Studio Code.
+Fiz esse projeto pra estudar, validar e testar o suporte a Kof e KofScript no VS Code. É uma extensão independente, sem vínculo oficial com o projeto Kof.
 
 ## Recursos
 
@@ -13,15 +13,15 @@ O suporte atual é de edição: não inclui compilação, execução ou diagnós
 
 ## Instalar
 
-Instale pelo [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=kof-community.kof-language) ou execute:
+Instale pelo [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mauricioluanss.kof-language) ou execute:
 
 ```sh
-code --install-extension kof-community.kof-language
+code --install-extension mauricioluanss.kof-language
 ```
 
 ## Contribuir
 
-Sugestões, correções e pull requests são bem-vindos. Consulte [CONTRIBUTING.md](CONTRIBUTING.md) para preparar o ambiente, testar e gerar o pacote.
+Se alguém quiser mexer, corrigir ou contribuir, pode ficar à vontade. As instruções pra testar e gerar o pacote estão em [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Contribuições com agentes de IA devem seguir [AGENTS.md](AGENTS.md).
 
@@ -29,4 +29,4 @@ Contribuições com agentes de IA devem seguir [AGENTS.md](AGENTS.md).
 
 [GPL-3.0-only](LICENSE). A gramática deriva do [Kof4j](https://github.com/KofLang/Kof4j); os créditos estão em [NOTICE](NOTICE).
 
-Desenvolvido por [Mauricio Luan](https://github.com/mauricioluanss) para a comunidade Kof.
+Desenvolvido por [Mauricio Luan](https://github.com/mauricioluanss).

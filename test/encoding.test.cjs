@@ -13,7 +13,7 @@ for (const file of ['README.md', 'CHANGELOG.md', 'NOTICE']) {
 }
 const manifest = JSON.parse(read('package.json'));
 assert(!/[?\uFFFD]/.test(manifest.description), 'Corrupted extension description');
-assert(manifest.description.includes('identifica\u00e7\u00e3o'), 'Expected accented Portuguese metadata');
+assert(/[\u00c0-\u024f]/u.test(manifest.description), 'Expected accented Portuguese metadata');
 for (const snippet of Object.values(JSON.parse(read('snippets/kof.code-snippets')))) {
   assert(!/[?\uFFFD]/.test(snippet.description), `Corrupted snippet: ${snippet.prefix}`);
 }
