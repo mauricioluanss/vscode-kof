@@ -13,10 +13,10 @@ O suporte atual é de edição: não inclui compilação, execução ou diagnós
 
 ## Instalar
 
-Instale pelo [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mauricioluanss.kof-language) ou execute:
+Instale pelo [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mauricioluanss.kof-syntax) ou execute:
 
 ```sh
-code --install-extension mauricioluanss.kof-language
+code --install-extension mauricioluanss.kof-syntax
 ```
 
 ## Contribuir

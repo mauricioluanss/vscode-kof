@@ -1,5 +1,5 @@
 {
-  "name": "kof-language",
+  "name": "kof-syntax",
   "displayName": "Kof Syntax",
   "description": "Extensão independente para edição de Kof e KofScript no VS Code.",
   "version": "0.1.4",
@@ -75,7 +75,7 @@
   },
   "scripts": {
     "test": "node test/encoding.test.cjs && node test/grammar.test.cjs && node test/config.test.cjs",
-    "package": "npm test && vsce package --allow-missing-repository --out dist/kof-language-0.1.4.vsix",
+    "package": "npm test && vsce package --allow-missing-repository --out dist/kof-syntax-0.1.4.vsix",
     "package:list": "vsce ls"
   },
   "devDependencies": {

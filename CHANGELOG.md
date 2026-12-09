@@ -3,7 +3,8 @@
 ## 0.1.4
 
 - Nome atualizado para Kof Syntax, com apresentação independente.
-- Publisher alterado para `mauricioluanss`; identidade da extensão: `mauricioluanss.kof-language`.
+- Identificador interno alterado para `kof-syntax` para a nova publicação no Marketplace.
+- Publisher alterado para `mauricioluanss`; identidade da extensão: `mauricioluanss.kof-syntax`.
 - O pacote usa uma nova identidade e não atualiza automaticamente as instalações da identidade anterior.
 
 ## 0.1.3
