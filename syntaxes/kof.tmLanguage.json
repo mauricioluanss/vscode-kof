@@ -21,6 +21,12 @@
       "include": "#annotations"
     },
     {
+      "include": "#namespace"
+    },
+    {
+      "include": "#member-access"
+    },
+    {
       "include": "#expr"
     },
     {
@@ -46,6 +52,12 @@
     },
     {
       "include": "#operators"
+    },
+    {
+      "include": "#parens"
+    },
+    {
+      "include": "#block"
     },
     {
       "include": "#punctuation"
@@ -125,17 +137,33 @@
       ]
     },
     "class-declaration": {
+      "name": "meta.class.kof",
+      "begin": "(?<![\\p{L}\\p{Nd}_$])(class|interface|record|enum|entity)\\s+([\\p{L}_$][\\p{L}\\p{Nd}_$]*)",
+      "beginCaptures": {
+        "1": {
+          "name": "storage.type.kof"
+        },
+        "2": {
+          "name": "entity.name.type.kof"
+        }
+      },
+      "end": "(?<=\\})|(?=\\S)(?!(?:[({<]|extends\\b|implements\\b|//|/\\*))",
+      "comment": "Keep the header across lines; a record without a body ends before the next code token. Class bodies isolate fields from method-local declarations.",
       "patterns": [
         {
-          "match": "((?<![\\p{L}\\p{Nd}_$])(?:class|interface|record|enum|entity)(?![\\p{L}\\p{Nd}_$]))\\s+([\\p{L}_$][\\p{L}\\p{Nd}_$]*)",
-          "captures": {
-            "1": {
-              "name": "storage.type.kof"
-            },
-            "2": {
-              "name": "entity.name.type.kof"
-            }
-          }
+          "include": "#comments"
+        },
+        {
+          "include": "#type-arguments"
+        },
+        {
+          "include": "#inheritance"
+        },
+        {
+          "include": "#record-components"
+        },
+        {
+          "include": "#class-body"
         }
       ]
     },
@@ -315,9 +343,32 @@
       ]
     },
     "parens": {
+      "name": "meta.parens.kof",
       "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.kof"
+        }
+      },
       "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.kof"
+        }
+      },
       "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#annotations"
+        },
+        {
+          "include": "#parameter-bindings"
+        },
+        {
+          "include": "#argument-default"
+        },
         {
           "include": "$self"
         }
@@ -425,6 +476,305 @@
         {
           "name": "punctuation.separator.kof",
           "match": "[,;.:]"
+        }
+      ]
+    },
+    "parameter-bindings": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{Nd}_$])(?<kof_binding>(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*)\\s*(?<kof_colon>:)\\s*(?<kof_type>(?:\\(\\s*(?:\\g<kof_type>(?:\\s*,\\s*\\g<kof_type>)*)?\\s*\\)\\s*->\\s*\\g<kof_type>|(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*(?:\\s*\\.\\s*[\\p{L}_$][\\p{L}\\p{Nd}_$]*)*(?:\\s*(?:<\\s*(?:(?:in|out)\\s+)?\\g<kof_type>(?:\\s*,\\s*(?:(?:in|out)\\s+)?\\g<kof_type>)*\\s*>|\\(\\s*\\g<kof_type>\\s*\\)))?)(?:\\s*(?:\\[\\s*\\]|\\?))*)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.kof"
+            },
+            "2": {
+              "name": "punctuation.separator.kof"
+            },
+            "3": {
+              "name": "meta.type.kof",
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?<![\\p{L}\\p{Nd}_$])(?<kof_type>(?:\\(\\s*(?:\\g<kof_type>(?:\\s*,\\s*\\g<kof_type>)*)?\\s*\\)\\s*->\\s*\\g<kof_type>|(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*(?:\\s*\\.\\s*[\\p{L}_$][\\p{L}\\p{Nd}_$]*)*(?:\\s*(?:<\\s*(?:(?:in|out)\\s+)?\\g<kof_type>(?:\\s*,\\s*(?:(?:in|out)\\s+)?\\g<kof_type>)*\\s*>|\\(\\s*\\g<kof_type>\\s*\\)))?)(?:\\s*(?:\\[\\s*\\]|\\?))*)\\s+(?<kof_binding>(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*)(?=\\s*(?:[,)=;}]|//|/\\*|$))",
+          "captures": {
+            "1": {
+              "name": "meta.type.kof",
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            },
+            "2": {
+              "name": "variable.parameter.kof"
+            }
+          }
+        }
+      ]
+    },
+    "field-bindings": {
+      "patterns": [
+        {
+          "match": "(?<![\\p{L}\\p{Nd}_$])(?<kof_binding>(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*)\\s*(?<kof_colon>:)\\s*(?<kof_type>(?:\\(\\s*(?:\\g<kof_type>(?:\\s*,\\s*\\g<kof_type>)*)?\\s*\\)\\s*->\\s*\\g<kof_type>|(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*(?:\\s*\\.\\s*[\\p{L}_$][\\p{L}\\p{Nd}_$]*)*(?:\\s*(?:<\\s*(?:(?:in|out)\\s+)?\\g<kof_type>(?:\\s*,\\s*(?:(?:in|out)\\s+)?\\g<kof_type>)*\\s*>|\\(\\s*\\g<kof_type>\\s*\\)))?)(?:\\s*(?:\\[\\s*\\]|\\?))*)",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.kof"
+            },
+            "2": {
+              "name": "punctuation.separator.kof"
+            },
+            "3": {
+              "name": "meta.type.kof",
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "match": "(?<![\\p{L}\\p{Nd}_$])(?<kof_type>(?:\\(\\s*(?:\\g<kof_type>(?:\\s*,\\s*\\g<kof_type>)*)?\\s*\\)\\s*->\\s*\\g<kof_type>|(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*(?:\\s*\\.\\s*[\\p{L}_$][\\p{L}\\p{Nd}_$]*)*(?:\\s*(?:<\\s*(?:(?:in|out)\\s+)?\\g<kof_type>(?:\\s*,\\s*(?:(?:in|out)\\s+)?\\g<kof_type>)*\\s*>|\\(\\s*\\g<kof_type>\\s*\\)))?)(?:\\s*(?:\\[\\s*\\]|\\?))*)\\s+(?<kof_binding>(?!(?:class|interface|record|enum|entity|extern|package|import|extends|implements|fun|fn|func|public|private|protected|static|final|abstract|transient|volatile|synchronized|native|default|override|new|this|super|return|throw|if|else|for|while|do|switch|case|break|continue|try|catch|finally|spawn|await|assert|instanceof|var|val|as|true|false|null)(?![\\p{L}\\p{Nd}_$]))[\\p{L}_$][\\p{L}\\p{Nd}_$]*)(?=\\s*(?:[,)=;}]|//|/\\*|$))",
+          "captures": {
+            "1": {
+              "name": "meta.type.kof",
+              "patterns": [
+                {
+                  "include": "#types"
+                },
+                {
+                  "include": "#operators"
+                },
+                {
+                  "include": "#punctuation"
+                }
+              ]
+            },
+            "2": {
+              "name": "variable.other.property.kof"
+            }
+          }
+        }
+      ]
+    },
+    "argument-default": {
+      "begin": "=(?!=)",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.operator.assignment.kof"
+        }
+      },
+      "end": "(?=[,)])",
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "block": {
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.kof"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.kof"
+        }
+      },
+      "patterns": [
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "class-body": {
+      "name": "meta.class.body.kof",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.block.begin.kof"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.block.end.kof"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#annotations"
+        },
+        {
+          "include": "#member-access"
+        },
+        {
+          "include": "#field-bindings"
+        },
+        {
+          "include": "#block"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "record-components": {
+      "name": "meta.record.components.kof",
+      "begin": "\\(",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.begin.kof"
+        }
+      },
+      "end": "\\)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.kof"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#annotations"
+        },
+        {
+          "include": "#field-bindings"
+        },
+        {
+          "include": "#argument-default"
+        },
+        {
+          "include": "$self"
+        }
+      ]
+    },
+    "type-arguments": {
+      "name": "meta.type.arguments.kof",
+      "begin": "<",
+      "end": ">",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#type-arguments"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "inheritance": {
+      "begin": "\\b(?:extends|implements)\\b",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.kof"
+        }
+      },
+      "end": "(?=[({])|$",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#type-arguments"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "member-access": {
+      "patterns": [
+        {
+          "match": "(\\.)(\\s*)([\\p{L}_$][\\p{L}\\p{Nd}_$]*)(?=\\s*(?:<[^;{}()]*>)?\\s*\\()",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.kof"
+            },
+            "3": {
+              "name": "entity.name.function.kof"
+            }
+          }
+        },
+        {
+          "match": "(\\.)(\\s*)([\\p{L}_$][\\p{L}\\p{Nd}_$]*)",
+          "captures": {
+            "1": {
+              "name": "punctuation.accessor.kof"
+            },
+            "3": {
+              "name": "variable.other.property.kof"
+            }
+          }
+        }
+      ]
+    },
+    "namespace": {
+      "name": "meta.namespace.kof",
+      "begin": "(?<![\\p{L}\\p{Nd}_$])(?:package|import)(?![\\p{L}\\p{Nd}_$])",
+      "beginCaptures": {
+        "0": {
+          "name": "keyword.declaration.kof"
+        }
+      },
+      "end": ";|$",
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "name": "keyword.operator.word.kof",
+          "match": "\\bas\\b"
+        },
+        {
+          "name": "entity.name.namespace.kof",
+          "match": "[\\p{L}_$][\\p{L}\\p{Nd}_$]*"
+        },
+        {
+          "include": "#punctuation"
         }
       ]
     }

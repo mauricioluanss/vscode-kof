@@ -5,7 +5,7 @@ Suporte de edição para Kof e KofScript, independente do repositório do compil
 ## Recursos
 
 - Reconhecimento de arquivos `.kf`, `.kof` e `.ks` com o modo **Kof**.
-- Destaque TextMate para declarações, funções, tipos, comentários, strings, números, operadores, anotações e blocos `expr`.
+- Destaque TextMate para declarações, funções, parâmetros, campos, propriedades, tipos, comentários, strings, números, operadores, anotações e blocos `expr`.
 - Comentários de linha/bloco, pares de delimitadores, aspas e indentação de blocos.
 - Snippets: `main`, `function`, `function-after`, `record`, `foreach`, `if`, `while`, `try`, `test`, `println`.
 - Funciona em workspaces virtuais e sem confiança; não executa código Kof.

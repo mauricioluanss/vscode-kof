@@ -3,4 +3,5 @@ Kof - Community Language Support for Visual Studio Code
 A gramática TextMate e os testes iniciais derivam do projeto Kof4j:
 https://github.com/KofLang/Kof4j
 Base local da gramática: commit 8488cf7d0.
+Fixture de regressão: test/fixtures/upstream/FileWriter.kf, copiada de libs/file/FileWriter.kf do Kof4j nesse commit.
 Distribuído sob GPL-3.0-only; consulte LICENSE.
