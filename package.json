@@ -2,7 +2,7 @@
   "name": "kof-language",
   "displayName": "Kof - Community Language Support",
   "description": "Suporte à linguagem Kof: sintaxe, identificação de arquivos, edição e snippets.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "kof-community",
   "license": "GPL-3.0-only",
   "engines": {
@@ -75,7 +75,7 @@
   },
   "scripts": {
     "test": "node test/encoding.test.cjs && node test/grammar.test.cjs && node test/config.test.cjs",
-    "package": "npm test && vsce package --allow-missing-repository --out dist/kof-language-0.1.2.vsix",
+    "package": "npm test && vsce package --allow-missing-repository --out dist/kof-language-0.1.3.vsix",
     "package:list": "vsce ls"
   },
   "devDependencies": {

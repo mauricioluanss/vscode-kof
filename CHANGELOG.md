@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.3
+
+- Nome da extensão com hífen: Kof - Community Language Support.
+- README simplificado e orientações de contribuição para agentes em AGENTS.md.
+
 ## 0.1.2
 
 - Destaque de parâmetros nas duas formas de declaração, incluindo construtores e lambdas tipadas.
